@@ -44,7 +44,7 @@ SELECTION_FILL = (65, 110, 200, 55)
 CELL_SIZE = 20
 
 MIN_ZOOM = 3
-MAX_ZOOM = 80
+MAX_ZOOM = 1900
 
 camera_x = WIDTH / 2
 camera_y = HEIGHT / 2
@@ -112,16 +112,6 @@ def visible_bounds():
 
     return min_x, max_x, min_y, max_y
 
-
-def remove_outside_cells():
-    min_x, max_x, min_y, max_y = visible_bounds()
-
-    cells.intersection_update(
-        (x, y)
-        for x, y in cells
-        if min_x <= x <= max_x
-        and min_y <= y <= max_y
-    )
 
 
 # ============================================================
@@ -254,7 +244,6 @@ def update_simulation():
 
     cells = new_cells
 
-    remove_outside_cells()
 
     generation += 1
 
@@ -286,7 +275,6 @@ def random_world():
 
     selection_rect = None
 
-    remove_outside_cells()
 
 
 # ============================================================
@@ -314,7 +302,6 @@ def zoom_at(mx, my, factor):
     camera_x = mx - world_x * CELL_SIZE
     camera_y = my - world_y * CELL_SIZE
 
-    remove_outside_cells()
 
 
 # ============================================================
@@ -522,7 +509,7 @@ while True:
                 pygame.RESIZABLE
             )
 
-            remove_outside_cells()
+            
 
         # Keyboard
         elif event.type == pygame.KEYDOWN:
@@ -680,7 +667,7 @@ while True:
                     move_cells = set()
                     move_origin = None
 
-                    remove_outside_cells()
+                    
 
                 painting = False
                 last_cell = None
@@ -701,7 +688,7 @@ while True:
 
                 last_mouse = event.pos
 
-                remove_outside_cells()
+                
 
             elif selecting:
 
